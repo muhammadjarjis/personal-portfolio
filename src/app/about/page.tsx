@@ -22,9 +22,9 @@ export default function AboutPage() {
           </SplitReveal>
           <div className="mt-10 space-y-5 text-lg leading-relaxed">
             <p>
-              I studied Informatics at Telkom University in Bandung. In 2022 I joined Jejak.in, a climate-tech startup,
-              and wrote the first commit of Carbon ATLAS, the ESG and carbon platform it now sells to banks, energy and
-              technology companies.
+              I studied Informatics at Telkom University in Bandung. In 2022 I joined Jejak.in, a climate-tech company,
+              and wrote the first commit of Carbon ATLAS, the platform organizations use to measure, report and verify
+              their carbon and ESG data.
             </p>
             <p>
               Four years and 2,350+ commits later I own most of its frontend: multi-tenant workspaces, role-based access,
