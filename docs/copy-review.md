@@ -49,3 +49,4 @@ Full source of each piece of copy:
 - B4: the owner lives in Jakarta and works in Bintaro, Tangerang Selatan. The hero says Jakarta to keep it general and open to remote work. The Experience strip keeps the office location, Tangerang Selatan.
 - B2, B3 and B6: confirmed by the owner.
 - B5: the owner asked to frame Jejakin as climate tech (see jejakin.com/en). The client sector list (banking, energy, technology) is removed from the site; About and CarbonAtlas now describe what the platform does.
+- B5 follow-up: the owner confirmed the client sectors (banking, energy, technology) are accurate. They are back in the CarbonAtlas case study and stay in the CV. About keeps the climate-tech framing.
