@@ -1,0 +1,47 @@
+export const meta = {
+  slug: "living-earth",
+  title: "Living Earth",
+  year: "2026",
+  role: "Side project, solo",
+  summary:
+    "The last 24 hours of earthquakes and fires on a 3D Earth lit by the real sun, plus a scroll story on climate data.",
+  tags: ["Three.js", "React Three Fiber", "GSAP", "Scroll story"],
+  liveUrl: "https://living-earth-beige.vercel.app",
+  repoUrl: "https://github.com/muhammadjarjis/living-earth",
+  sourcePrivate: false,
+  illustration: "/illustrations/living-earth.svg",
+  accent: "#2b5c8a",
+  order: 4,
+  kind: "side",
+};
+
+## Overview
+
+Living Earth shows earthquakes (USGS) and active fires (NASA FIRMS) from the last 24 hours on a 3D Earth lit by the real sun. Below it, a scroll story explains how we got here.
+
+## Problem
+
+Climate data is easy to find but hard to feel. A rotating globe is engaging, but it is heavy, and it fails people who use reduced motion or whose device has no WebGL.
+
+## What I built
+
+- A React Three Fiber globe with live earthquake and fire data.
+- A GSAP scroll story in four chapters on a sticky globe: surface temperature, Arctic sea ice, CO₂ at Mauna Loa and tree cover loss in Indonesia.
+- An Explore view with layer toggles and a list of the largest earthquakes.
+- A data and credits section with every source, licence, citation and DOI.
+
+## Key decisions
+
+**Load the story only when it is near.** The story and Explore sections mount when the reader scrolls close, so the first load stays the same size as the hero alone.
+
+**Commit historical data instead of fetching it at build.** Small, versioned files in the repo mean nothing is downloaded during the build. The trade-off is a manual refresh, monthly or yearly.
+
+**Fallbacks are part of the design.** With reduced motion the camera cuts between chapters and every visual is shown in its final state. Without WebGL the chapters show text and charts only. Every number in the visuals is also in the text.
+
+## Result
+
+A live globe and scroll story built on NASA, NOAA and NSIDC data, usable with reduced motion and without WebGL.
+
+## Stack
+
+Next.js, React, Three.js, React Three Fiber, GSAP ScrollTrigger, Vitest.

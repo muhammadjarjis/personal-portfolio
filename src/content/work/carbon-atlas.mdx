@@ -1,0 +1,51 @@
+export const meta = {
+  slug: "carbon-atlas",
+  title: "Carbon ATLAS",
+  year: "2022–now",
+  role: "Frontend Developer, Jejak.in",
+  summary:
+    "Enterprise ESG and carbon MRV platform, built from the first commit. Multi-tenant, role-based and bilingual.",
+  tags: ["Enterprise SaaS", "RBAC", "Multi-tenant", "Security", "i18n", "Maps"],
+  sourcePrivate: true,
+  illustration: "/illustrations/carbon-atlas.svg",
+  accent: "#2f6b4f",
+  order: 1,
+  kind: "work",
+};
+
+## Overview
+
+Carbon ATLAS is the main SaaS platform at Jejak.in, a climate-tech company. Companies use it to measure, report and verify (MRV) their carbon and ESG data. Its clients are enterprises in banking, energy and technology.
+
+I built the frontend from the first commit and own about 75% of the codebase across v3 and v4.
+
+## Problem
+
+One product has to serve many companies, and each company has many workspaces, roles and subscription packages. A user may only see the modules, data and actions that their role and package allow. The data itself is heavy: assessment results, satellite and drone imagery, and live sensor readings. Some of it is shown on public dashboards in English and Indonesian.
+
+## What I built
+
+- The core platform in Next.js, React 18, TypeScript, Tailwind CSS and shadcn/ui.
+- Multi-company workspace switching, subscription package gating and dynamic role-based access control.
+- Authentication with JWT, refresh tokens and httpOnly cookies, with Next.js middleware route protection and permission-gated UI.
+- Assessment and reporting modules (feasibility study, rapid assessment, MRV) that turn complex datasets into interactive charts and downloadable PDF reports.
+- Interactive maps with OpenLayers, GeoServer WMS/WFS, Shapefile and Three.js/Potree for satellite and drone imagery, plus real-time IoT dashboards for sensor data.
+- Public EN/ID dashboards with QR-code traceability.
+
+## Key decisions
+
+**Tokens in httpOnly cookies, checked in middleware.** Scripts in the page cannot read the session, which closes the most common XSS token theft. The trade-off is more work around refresh and CORS, because the browser now owns the cookie.
+
+**Permissions drive the UI, the API still decides.** Menus, routes and buttons are hidden when a role or package does not allow them, so users never meet a dead end. The backend remains the real gate; the UI only reflects it.
+
+**TanStack Query as the server-state layer.** With 15+ backend microservices, caching and pagination live in one place instead of in each screen. Cross-module client state stays in Zustand and Redux Toolkit, so server data and UI state do not mix.
+
+## Result
+
+- 2,350+ commits and about 75% of the frontend codebase.
+- 15+ microservices integrated.
+- In production for enterprise clients in banking, energy and technology.
+
+## Stack
+
+Next.js, React 18, TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, Zustand, Redux Toolkit, OpenLayers, GeoServer, Three.js, Potree, Jest.

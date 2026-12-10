@@ -1,0 +1,47 @@
+export const meta = {
+  slug: "cek-penipuan",
+  title: "Cek Penipuan",
+  year: "2026",
+  role: "Side project, solo",
+  summary:
+    "A scam-message checker for WhatsApp and SMS that removes personal data before any AI call.",
+  tags: ["AI integration", "Security", "PII redaction", "SSRF guard", "OCR"],
+  liveUrl: "https://cek-penipuan.vercel.app",
+  sourcePrivate: true,
+  illustration: "/illustrations/cek-penipuan.svg",
+  accent: "#b4532a",
+  order: 2,
+  kind: "side",
+};
+
+## Overview
+
+Cek Penipuan checks a suspicious WhatsApp or SMS message and says whether it looks like a scam, and why. You can paste the text or upload a screenshot.
+
+## Problem
+
+Scam messages usually carry personal data: names, phone numbers, account numbers. Sending them to an AI model as-is leaks that data. The messages also hide their real target behind short links and look-alike domains, and many people only have a screenshot, not the text.
+
+## What I built
+
+- A Next.js app that redacts personal data before any AI call.
+- A rule engine that flags known scam signals: look-alike domains, APK files and OTP requests.
+- Server-side expansion of short links, with SSRF protection.
+- In-browser OCR that reads text from screenshots.
+- Structured AI output, validated with zod, on top of the rules.
+
+## Key decisions
+
+**Redact first, then ask the model.** The AI only ever sees redacted text. The trade-off is that the model loses some context, so the rules carry the signals that redaction would remove.
+
+**Rules and AI together.** The rules are fast, explainable and still work when the model is unavailable. The model catches wording the rules do not know.
+
+**Follow short links on the server, behind an SSRF guard.** The user sees where a link really goes without opening it. Fetching URLs from user input is risky, so the server refuses private and internal addresses.
+
+## Result
+
+Rules plus AI reached 100% precision and 100% recall on a 30-message holdout set.
+
+## Stack
+
+Next.js, TypeScript, Vercel AI SDK, AI Gateway, zod, in-browser OCR.

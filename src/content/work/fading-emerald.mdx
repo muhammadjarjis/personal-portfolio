@@ -1,0 +1,48 @@
+export const meta = {
+  slug: "fading-emerald",
+  title: "Fading Emerald",
+  year: "2026",
+  role: "Side project, solo",
+  summary:
+    "An interactive map of forest and land fires across Indonesia's 38 provinces, 2001–2026.",
+  tags: ["Interactive maps", "MapLibre", "3D", "Data viz"],
+  liveUrl: "https://fading-emerald.vercel.app",
+  sourcePrivate: true,
+  illustration: "/illustrations/fading-emerald.svg",
+  accent: "#3d7a5c",
+  order: 3,
+  kind: "side",
+};
+
+## Overview
+
+Fading Emerald maps forest and land fires in Indonesia, province by province and year by year. It combines government burned-area data with NASA satellite hotspots on today's 38 provinces.
+
+## Problem
+
+The two main sources measure different things. SiPongi+ (Ministry of Forestry) reports burned area from 2010; NASA FIRMS counts MODIS hotspots from 2001. Province borders also changed when Papua was split. A naive map would mix the two metrics or hide the gaps.
+
+## What I built
+
+- A MapLibre map of 38 provinces with a year timeline you can play.
+- A two-year comparison with a diverging colour scale.
+- A province panel with a time-series chart, a table and data-quality notes.
+- 2D/3D modes: globe, terrain relief and province bars as tall as their value.
+- A live VIIRS hotspot layer for yesterday and today, kept apart from the yearly numbers.
+- Shareable URL state: metric, year, comparison year, province and 3D mode.
+
+## Key decisions
+
+**Never convert one metric into the other.** Burned area and hotspot counts stay separate metrics with their own scales. It is less tidy, but it is honest.
+
+**Flag doubtful numbers instead of hiding them.** Unverified 2025 data, partial 2026 data, Papua before the split and early sensor coverage are all marked on the map.
+
+**A static site with a build-time data snapshot.** There is no backend and no API key, so it is cheap and fast to host. The trade-off is that yearly data is refreshed by a script, not live.
+
+## Result
+
+A public, shareable map covering 25 years of fire data across 38 provinces.
+
+## Stack
+
+Next.js 16, React 19, Tailwind 4, MapLibre GL, shadcn/ui.
