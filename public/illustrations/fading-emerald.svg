@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="#efede8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><!-- Temporary placeholder; Task 13 replaces it. --><path d="M60 220c40-60 80-20 120-70s60-70 100-40 60 50 60 50"/><path d="M200 120c-15 25-25 45 0 60 25-15 15-35 0-60z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#efede8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M48 84c14 2 30 14 46 32s34 44 48 62c6 8 2 14-6 12-16-4-34-24-50-46S36 98 48 84z"/>
+<path d="M150 210c32-2 72 2 102 10 6 2 4 8-2 8-34-2-68-4-100-10-6-2-6-8 0-8z"/>
+<path d="M176 84c22-14 54-8 62 12s-2 50-24 54-46-6-50-26 0-30 12-40z"/>
+<path d="M276 90c4 22 0 42-6 58M272 120c10-2 22-6 30 2M270 148c8 6 12 16 8 26"/>
+<path d="M318 132c22-8 48-2 58 14s-6 24-26 24-38-6-42-20 0-16 10-18z"/>
+<path d="M98 150c-9 0-14-7-12-15 2-7 8-10 9-18 6 5 13 12 13 21 0 7-4 12-10 12z"/>
+<path d="M208 132c-9 0-14-7-12-15 2-7 8-10 9-18 6 5 13 12 13 21 0 7-4 12-10 12z"/>
+<path d="M60 262h280M60 254v16M340 254v16"/>
+<circle cx="270" cy="262" r="9"/>
+</svg>

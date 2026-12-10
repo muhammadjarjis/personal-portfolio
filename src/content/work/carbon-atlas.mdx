@@ -8,7 +8,7 @@ export const meta = {
   tags: ["Enterprise SaaS", "RBAC", "Multi-tenant", "Security", "i18n", "Maps"],
   sourcePrivate: true,
   illustration: "/illustrations/carbon-atlas.svg",
-  accent: "#2f6b4f",
+  accent: "#2e4a3f",
   order: 1,
   kind: "work",
 };
@@ -31,6 +31,13 @@ One product has to serve many companies, and each company has many workspaces, r
 - Assessment and reporting modules (feasibility study, rapid assessment, MRV) that turn complex datasets into interactive charts and downloadable PDF reports.
 - Interactive maps with OpenLayers, GeoServer WMS/WFS, Shapefile and Three.js/Potree for satellite and drone imagery, plus real-time IoT dashboards for sensor data.
 - Public EN/ID dashboards with QR-code traceability.
+
+<Figure
+  src="/illustrations/carbon-atlas-architecture.svg"
+  alt="Diagram: frontend modules (dashboards, maps and 3D, reports, auth and RBAC) call one API gateway, which routes to 15+ microservices."
+  caption="Simplified architecture. No client names or internal data."
+  wide
+/>
 
 ## Key decisions
 

@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="#efede8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><!-- Temporary placeholder; Task 13 replaces it. --><rect x="60" y="60" width="280" height="180" rx="12"/><path d="M60 100h280M100 200l50-50 40 30 60-70 50 40"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#efede8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="40" y="40" width="320" height="220" rx="14"/>
+<path d="M40 72h320"/>
+<circle cx="58" cy="56" r="4"/><circle cx="72" cy="56" r="4"/><circle cx="86" cy="56" r="4"/>
+<path d="M110 72v188"/>
+<path d="M56 96h36M56 116h26M56 136h32"/>
+<path d="M150 214c-14-42 26-76 74-66s76-8 96 22-2 72-46 72-112 12-124-28z"/>
+<path d="M182 200c-2-22 20-36 46-31s46 2 52 18-10 36-42 36-54-1-56-23z"/>
+<path d="M216 192c4-10 26-11 32-1s-5 16-16 16-20-5-16-15z"/>
+<path d="M300 112c0-14 10-22 20-22s20 8 20 22c0 16-20 34-20 34s-20-18-20-34z"/>
+<circle cx="320" cy="112" r="6"/>
+<rect x="128" y="104" width="30" height="24" rx="5"/>
+<path d="M135 104v-8a8 8 0 0116 0v8"/>
+</svg>

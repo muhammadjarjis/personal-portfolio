@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="#efede8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><!-- Temporary placeholder; Task 13 replaces it. --><circle cx="200" cy="150" r="100"/><ellipse cx="200" cy="150" rx="40" ry="100"/><path d="M100 150h200M120 95h160M120 205h160"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" color="#efede8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="200" cy="150" r="95"/>
+<ellipse cx="200" cy="150" rx="40" ry="95"/>
+<path d="M105 150h190M114 110q86 26 172 0M114 190q86 26 172 0"/>
+<circle cx="336" cy="54" r="18"/>
+<path d="M336 22v-10M336 86v10M304 54h-10M368 54h10"/>
+<path d="M30 268h88l10-18 12 36 12-52 12 56 10-22h196"/>
+</svg>
