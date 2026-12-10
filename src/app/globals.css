@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Palette C, batik sogan and indigo. Every text pair below is >= 5.7:1 (WCAG AA). */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-bg: #efede8; /* undyed mori cotton */
+  --color-ink: #1b1a1f; /* indigo layered over soga */
+  --color-muted: #5e5a55; /* secondary text on bg, 5.85:1 */
+  --color-accent: #8a4b22; /* soga brown, 5.77:1 on bg */
+  --color-curtain: #1c2b4a; /* indigo; footer and page transition, bg text 12.0:1 */
+  --color-curtain-muted: #a9b3c8; /* secondary text on curtain, 6.67:1 */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-archivo);
+  --font-text: var(--font-instrument-sans);
+  --font-sans: var(--font-instrument-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-text), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
