@@ -1,4 +1,5 @@
 import { getContactEmail, profile } from "@/lib/site";
+import { Magnetic } from "@/motion/Magnetic";
 import { BandungClock } from "./BandungClock";
 
 const linkClass = "rounded-full border border-bg/40 px-5 py-3 hover:border-bg";
@@ -13,9 +14,11 @@ export const Footer = () => {
       </h2>
       <div className="mt-10 flex flex-wrap gap-3">
         {email && (
-          <a href={`mailto:${email}`} className="rounded-full bg-bg px-6 py-3 text-curtain">
-            {email}
-          </a>
+          <Magnetic>
+            <a href={`mailto:${email}`} className="block rounded-full bg-bg px-6 py-3 text-curtain">
+              {email}
+            </a>
+          </Magnetic>
         )}
         <a href={profile.linkedin} className={linkClass}>
           LinkedIn
