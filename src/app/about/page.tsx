@@ -18,8 +18,7 @@ export default function AboutPage() {
             About me
           </h1>
           <SplitReveal className="mt-10 font-display text-2xl leading-snug font-extrabold font-stretch-expanded sm:text-4xl">
-            I like the part of frontend where the data is heavy, the rules are strict and the interface still has to feel
-            simple.
+            I like frontend work where the data is heavy and the rules are strict, but the screen still has to look simple.
           </SplitReveal>
           <div className="mt-10 space-y-5 text-lg leading-relaxed">
             <p>
