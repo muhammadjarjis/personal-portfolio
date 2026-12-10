@@ -8,7 +8,7 @@ Status: draft v2 (after builder check), awaiting owner approval
 
 A personal portfolio site that gets recruiters from any industry to remember Muhammad Jarjis and get in touch or download the CV.
 
-Muhammad Jarjis is a Frontend Engineer with 4+ years of experience. Based in Jakarta, open to remote work. The main body of work is Carbon ATLAS at Jejak.in, an enterprise ESG and carbon MRV SaaS. Built from the first commit, with ownership of about 75% of the frontend codebase. There are also three live side projects.
+Muhammad Jarjis is a Frontend Engineer with 4+ years of experience. Based in Jakarta, open to remote work. The main body of work is CarbonAtlas at Jejakin, an enterprise ESG and carbon MRV SaaS. Built from the first commit, with ownership of about 75% of the frontend codebase. There are also three live side projects.
 
 The owner wants a site that is "not ordinary": motion-heavy and illustrated, with a strong personal presence. At the same time, it must stay quick to scan for a recruiter.
 
@@ -37,18 +37,18 @@ Sources: CV PDF (`~/Downloads/Lamaran-ESGpedia-Frontend/CV_Muhammad_Jarjis_Front
 
 | Project | Type | Link | Skill tags (proposal) |
 |---|---|---|---|
-| Carbon ATLAS | Work (Jejak.in, 2022–now) | none (employer product) | Enterprise SaaS · RBAC · Multi-tenant · Security · i18n · Maps |
+| CarbonAtlas | Work (Jejakin, 2022–now) | none (employer product) | Enterprise SaaS · RBAC · Multi-tenant · Security · i18n · Maps |
 | Fading Emerald | Side project | fading-emerald.vercel.app (repo private) | Interactive maps · MapLibre · 3D · Data viz |
 | Living Earth | Side project | living-earth-beige.vercel.app (repo public) | Three.js · R3F · GSAP · Scroll story |
 | Is It a Scam? | Side project | cek-penipuan.vercel.app (repo private) | AI integration · Security (PII redaction, SSRF guard) · OCR |
 
-Order on the home page: Carbon ATLAS first (strongest), then Is It a Scam? (non-climate, security and AI), then Fading Emerald, then Living Earth.
+Order on the home page: CarbonAtlas first (strongest), then Is It a Scam? (non-climate, security and AI), then Fading Emerald, then Living Earth.
 
-Headline stats from the CV: 4+ years, 2,350+ commits on Carbon ATLAS, 15+ microservices integrated.
+Headline stats from the CV: 4+ years, 2,350+ commits on CarbonAtlas, 15+ microservices integrated.
 
 ## 4. Constraints
 
-- **Carbon ATLAS is an employer product.** No real screenshots, client names or internal data. It is shown as a written case study (problem, role, technical decisions, outcome) with self-made illustrations and diagrams. The owner can relax this later.
+- **CarbonAtlas is an employer product.** No real screenshots, client names or internal data. It is shown as a written case study (problem, role, technical decisions, outcome) with self-made illustrations and diagrams. The owner can relax this later.
 - Two repos are private. Case studies link to the live demo; they show "source private" instead of a GitHub link.
 - **Hero figure:** v1 uses a self-made illustration of the owner (half-body, same line style as the project illustrations, transparent SVG/WebP). It sits bottom-anchored in the same slot the photo will use. Later the owner supplies a half-body photo; the background is removed and it replaces the illustration by swapping one asset, with no layout change.
 - **Domain:** none yet. v1 deploys to the default `*.vercel.app` URL. The site URL comes from one env var (`NEXT_PUBLIC_SITE_URL`) used by `metadataBase`, OG URLs, canonical and `sitemap.xml`, so a custom domain only needs a new value later.
@@ -77,7 +77,7 @@ Headline stats from the CV: 4+ years, 2,350+ commits on Carbon ATLAS, 15+ micros
 1. **Hero.** The owner figure (illustration in v1, photo later) is centred and anchored to the bottom. The full name scrolls as a large horizontal marquee behind/under the figure; its speed and direction follow scroll velocity. On the left: a "Based in Jakarta · Open to remote" pill with a small spinning wireframe globe. On the right: the role line. In the nav: Work, About, Contact, and a CV button. All text is in the initial HTML.
 2. **Profile.** One or two sentences of positioning (general, for example "I build frontends for products with complex data: enterprise dashboards, maps and apps that have to be secure"). The text reveals word by word on scroll (SplitText). Beside it, a magnetic round "About me" button.
 3. **Selected work.** Large rows with the title, skill tags and year. On hover, a floating preview card follows the cursor with eased movement and shows the project's illustration. Rows that are not hovered dim. On touch devices there is no cursor card; each row shows a small static thumbnail instead.
-4. **Experience strip.** Jejak.in role and dates, the 3 headline stats, and education.
+4. **Experience strip.** Jejakin role and dates, the 3 headline stats, and education.
 5. **Footer / contact.** A big call to action ("Let's build something" style wording; final copy is the builder's), a magnetic email button, links, and local time in Jakarta.
 
 ### 6.3 Motion system
@@ -116,6 +116,6 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · GSAP (Scr
 ## 8. Left to the builder
 - Exact copy for the hero, profile and footer (draft, then owner review).
 - Palette and typefaces (proposal, then owner review).
-- Drawing the four project SVG illustrations, the owner illustration (from a reference photo, if the owner provides one) and the Carbon ATLAS architecture diagram.
+- Drawing the four project SVG illustrations, the owner illustration (from a reference photo, if the owner provides one) and the CarbonAtlas architecture diagram.
 - Case study text, drafted from the CV and the READMEs, then owner review.
 - Meta/OG image, favicon, `sitemap.xml`.

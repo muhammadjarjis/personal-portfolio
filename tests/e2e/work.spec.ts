@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const projects = [
-  { slug: "carbon-atlas", title: "Carbon ATLAS" },
+  { slug: "carbon-atlas", title: "CarbonAtlas" },
   { slug: "is-it-a-scam", title: "Is It a Scam?" },
   { slug: "fading-emerald", title: "Fading Emerald" },
   { slug: "living-earth", title: "Living Earth" },
@@ -24,7 +24,7 @@ test("/work/nope shows not found and is noindex", async ({ page }) => {
   await expect(page.locator("article header")).toHaveCount(0);
 });
 
-test("Carbon ATLAS has no live or GitHub link", async ({ page }) => {
+test("CarbonAtlas has no live or GitHub link", async ({ page }) => {
   await page.goto("/work/carbon-atlas");
   const header = page.locator("article header");
   await expect(header.getByRole("link", { name: /live/i })).toHaveCount(0);

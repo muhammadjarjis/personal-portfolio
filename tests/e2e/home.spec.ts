@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const titles = ["Carbon ATLAS", "Is It a Scam?", "Fading Emerald", "Living Earth"];
+const titles = ["CarbonAtlas", "Is It a Scam?", "Fading Emerald", "Living Earth"];
 
 for (const viewport of [
   { width: 390, height: 844 },
@@ -48,7 +48,7 @@ test("skip link", async ({ page }) => {
 test("experience strip", async ({ page }) => {
   await page.goto("/");
   const experience = page.locator("#experience");
-  for (const text of ["Jejak.in", "Sep 2022", "2,350+", "Telkom University"]) {
+  for (const text of ["Jejakin", "Sep 2022", "2,350+", "Telkom University"]) {
     await expect(experience.getByText(text, { exact: false }).first()).toBeVisible();
   }
 });

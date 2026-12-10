@@ -35,7 +35,7 @@ export const profile = {
   ],
   experience: {
     role: "Frontend Developer",
-    company: "Jejak.in",
+    company: "Jejakin",
     period: "Sep 2022 – Present",
     summary: "B2B SaaS, climate-tech (ESG and carbon MRV). Full-time, Tangerang Selatan.",
   },

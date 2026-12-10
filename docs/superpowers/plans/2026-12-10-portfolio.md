@@ -18,7 +18,7 @@
 - No WebGL on the home page. Home-page LCP < 2.5 s (Lighthouse mobile preset).
 - `prefers-reduced-motion: reduce`: no curtain, marquee, smooth scroll, SplitText or DrawSVG; everything is shown in its final state; links navigate normally.
 - WCAG 2.1 AA contrast, full keyboard navigation, visible focus, skip link.
-- Carbon ATLAS: no real screenshots, client names or internal data.
+- CarbonAtlas: no real screenshots, client names or internal data.
 - Private repos (Is It a Scam?, Fading Emerald) show "Source private", not a GitHub link.
 - Do not reuse dennissnellenberg.com copy, palette, type or wording.
 - Do not add the `motion` (Framer) library, a CMS, a blog or a contact form backend.
@@ -253,7 +253,7 @@ expect((await getProject("carbon-atlas"))!.meta.liveUrl).toBeUndefined()
 - Create: `src/components/Experience.tsx`
 - Modify: `src/app/page.tsx`, `tests/e2e/home.spec.ts`
 
-- [ ] **Step 1:** Add an e2e assertion that "Jejak.in", "Sep 2022", "2,350+" and "Telkom University" are all present. Run `npm run e2e -- home`. Expected: FAIL.
+- [ ] **Step 1:** Add an e2e assertion that "Jejakin", "Sep 2022", "2,350+" and "Telkom University" are all present. Run `npm run e2e -- home`. Expected: FAIL.
 - [ ] **Step 2:** Implement from `profile.stats` plus the role and education. Run it again. Expected: PASS.
 - [ ] **Step 3:** Commit: `feat: experience strip`.
 
@@ -273,7 +273,7 @@ expect((await getProject("carbon-atlas"))!.meta.liveUrl).toBeUndefined()
   - e2e:
     - each of the 4 slugs returns 200 and shows its title as `h1`;
     - `/work/nope` returns 404;
-    - Carbon ATLAS has no "Live" or "GitHub" link;
+    - CarbonAtlas has no "Live" or "GitHub" link;
     - Is It a Scam? shows "Source private".
 - [ ] **Step 2:** Run `npm test live-embed && npm run e2e -- work`. Expected: FAIL.
 - [ ] **Step 3:** Implement.
@@ -306,7 +306,7 @@ expect((await getProject("carbon-atlas"))!.meta.liveUrl).toBeUndefined()
   - Single stroke weight, `stroke="currentColor"`, no fills except the accent.
   - Every path that DrawSVG animates uses `pathLength="1"`.
   - The owner figure is half-body, 3:4 and bottom-anchored. It stays generic unless the owner sends a reference photo.
-  - The Carbon ATLAS diagram shows frontend modules → API gateway → microservices, with no client names.
+  - The CarbonAtlas diagram shows frontend modules → API gateway → microservices, with no client names.
 - [ ] **Step 2:** Show them in the visual companion. **Stop and get the owner's approval.**
 - [ ] **Step 3:** Run `npm run build && npm run e2e`. Expected: PASS.
 - [ ] **Step 4:** Commit: `feat: illustrations`.

@@ -10,7 +10,7 @@ export const Profile = () => (
         I build frontends for products with complex data: enterprise dashboards, maps and apps that have to be secure.
       </SplitReveal>
       <p className="mt-8 max-w-xl text-lg text-muted">
-        For four years I have built Carbon ATLAS, a multi-tenant ESG platform, from its first commit. I care about
+        For four years I have built CarbonAtlas, a multi-tenant ESG platform, from its first commit. I care about
         access control, performance and interfaces that stay clear when the data gets heavy.
       </p>
     </div>
