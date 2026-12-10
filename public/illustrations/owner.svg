@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="#efede8" stroke="#1b1a1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Temporary placeholder (Task 13 replaces it): half-body, 3:4, bottom-anchored. -->
+  <path d="M60 800 C70 610 170 540 300 540 C430 540 530 610 540 800 Z"/>
+  <path d="M255 470 L255 545 Q300 575 345 545 L345 470"/>
+  <ellipse cx="300" cy="350" rx="110" ry="135"/>
+  <path d="M195 320 C200 230 260 205 305 208 C360 210 405 245 408 320 C380 280 330 270 290 275 C250 280 215 295 195 320 Z" fill="#1b1a1f"/>
+  <path d="M260 360 h18 M322 360 h18 M290 410 q10 8 20 0"/>
+</svg>

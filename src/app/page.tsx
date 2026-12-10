@@ -1,23 +1,26 @@
-import { profile } from "@/lib/site";
+import { Hero } from "@/components/Hero";
+import { getProjects } from "@/content/projects";
+import { TransitionLink } from "@/motion/Transition";
 
-// Placeholder that shows the identity tokens; Task 7 replaces it with the real hero.
-export default function Home() {
+export default async function Home() {
+  const projects = await getProjects();
+
   return (
-    <main className="flex flex-1 flex-col justify-between">
-      <section className="px-6 pt-24">
-        <p className="text-muted">Based in Bandung · Open to remote</p>
-        <h1 className="mt-4 font-display font-extrabold font-stretch-expanded text-6xl leading-none text-accent sm:text-8xl">
-          {profile.name}
-        </h1>
-        <p className="mt-6 text-xl">{profile.role}</p>
-        <a href={profile.cvPath} download className="mt-8 inline-block rounded-full bg-accent px-5 py-3 text-bg">
-          Download CV
-        </a>
+    <>
+      <Hero figureSrc="/illustrations/owner.svg" />
+      {/* Plain list until the WorkList component (Task 9) replaces it. */}
+      <section id="work" className="px-5 py-24 sm:px-10">
+        <h2 className="text-muted">Selected work</h2>
+        <ul className="mt-6">
+          {projects.map((project) => (
+            <li key={project.slug} className="border-t border-ink/15 py-6">
+              <TransitionLink href={`/work/${project.slug}`} className="font-display text-3xl font-extrabold font-stretch-expanded sm:text-5xl">
+                {project.title}
+              </TransitionLink>
+            </li>
+          ))}
+        </ul>
       </section>
-      <footer className="mt-24 bg-curtain px-6 py-12 text-bg">
-        <p className="font-display font-extrabold font-stretch-expanded text-3xl">Let&apos;s work together</p>
-        <p className="mt-2 text-curtain-muted">Footer and page curtain colour</p>
-      </footer>
-    </main>
+    </>
   );
 }

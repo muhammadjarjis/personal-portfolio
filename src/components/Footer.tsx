@@ -1,0 +1,36 @@
+import { getContactEmail, profile } from "@/lib/site";
+import { BandungClock } from "./BandungClock";
+
+const linkClass = "rounded-full border border-bg/40 px-5 py-3 hover:border-bg";
+
+export const Footer = () => {
+  const email = getContactEmail();
+
+  return (
+    <footer id="contact" className="bg-curtain px-5 pt-20 pb-8 text-bg sm:px-10 sm:pt-32">
+      <h2 className="max-w-4xl font-display text-5xl leading-[0.95] font-extrabold font-stretch-expanded sm:text-8xl">
+        Let&apos;s work together
+      </h2>
+      <div className="mt-10 flex flex-wrap gap-3">
+        {email && (
+          <a href={`mailto:${email}`} className="rounded-full bg-bg px-6 py-3 text-curtain">
+            {email}
+          </a>
+        )}
+        <a href={profile.linkedin} className={linkClass}>
+          LinkedIn
+        </a>
+        <a href={profile.github} className={linkClass}>
+          GitHub
+        </a>
+        <a href={profile.cvPath} download className={linkClass}>
+          Download CV
+        </a>
+      </div>
+      <p className="mt-20 text-sm text-curtain-muted">
+        <BandungClock />
+        {profile.location}
+      </p>
+    </footer>
+  );
+};
