@@ -35,3 +35,13 @@ body {
     transform: scaleX(-1);
   }
 }
+
+/* Selected work: rows that are not hovered or focused fade back. */
+@media (hover: hover) and (pointer: fine) {
+  .work-list:has([data-row]:hover) [data-row]:not(:hover) {
+    opacity: 0.4;
+  }
+}
+.work-list:has([data-row]:focus-visible) [data-row]:not(:focus-visible) {
+  opacity: 0.4;
+}
