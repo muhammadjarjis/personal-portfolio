@@ -1,13 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" color="#1b1a1f" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-<defs><clipPath id="owner-shirt"><path d="M70 800C80 640 170 575 300 572 430 575 520 640 530 800Z"/></clipPath></defs>
-<path d="M70 800C80 640 170 575 300 572 430 575 520 640 530 800Z" fill="#8a4b22"/>
-<g clip-path="url(#owner-shirt)" stroke="#efede8" stroke-opacity=".35" stroke-width="4"><path d="M-40 820c14-26 36-30 50-56s36-30 50-56 36-30 50-56 36-30 50-56"/><path d="M30 820c14-26 36-30 50-56s36-30 50-56 36-30 50-56 36-30 50-56"/><path d="M100 820c14-26 36-30 50-56s36-30 50-56 36-30 50-56 36-30 50-56"/><path d="M170 820c14-26 36-30 50-56s36-30 50-56 36-30 50-56 36-30 50-56"/><path d="M240 820c14-26 36-30 50-56s36-30 50-56 36-30 50-56 36-30 50-56"/><path d="M310 820c14-26 36-30 50-56s36-30 50-56 36-30 50-56 36-30 50-56"/><path d="M380 820c14-26 36-30 50-56s36-30 50-56 36-30 50-56 36-30 50-56"/><path d="M450 820c14-26 36-30 50-56s36-30 50-56 36-30 50-56 36-30 50-56"/><path d="M520 820c14-26 36-30 50-56s36-30 50-56 36-30 50-56 36-30 50-56"/></g>
-<path d="M262 480v85q38 35 76 0v-85Z" fill="#efede8"/>
-<path d="M250 562l50 78 50-78M250 562l-22 40 42 14M350 562l22 40-42 14"/>
-<ellipse cx="300" cy="360" rx="105" ry="128" fill="#efede8"/>
-<path d="M197 350c-18-6-27 8-25 24s14 30 30 28M403 350c18-6 27 8 25 24s-14 30-30 28"/>
-<path d="M194 340C188 250 240 212 305 212c67 2 109 46 105 133-14-45-50-63-90-59-38 4-80 6-106 32-10 10-17 18-20 22Z" fill="currentColor"/>
-<path d="M245 345q17-10 34 0M321 345q17-10 34 0"/>
-<circle cx="262" cy="372" r="6" fill="currentColor"/><circle cx="338" cy="372" r="6" fill="currentColor"/>
-<path d="M300 380q-10 28 4 32M270 432q30 22 60 0"/>
+<!-- Owner, drawn from a reference photo: hood up, sogan cap, round glasses, looking left. Half-body, 3:4, bottom-anchored. -->
+<path d="M40 800C50 650 110 562 200 532L250 516H380L420 532C500 562 560 650 565 800Z" fill="#1c2b4a"/>
+<path d="M188 524C168 412 176 300 236 234 292 176 394 174 440 218 488 264 492 350 476 440 464 500 442 538 410 552Z" fill="#1c2b4a"/>
+<g stroke="#efede8" stroke-opacity=".55" stroke-width="4">
+<path d="M204 476C190 392 204 306 240 268M378 300C398 362 394 444 366 506"/>
+<path d="M120 650C140 606 170 584 204 572M484 650C464 606 434 588 410 580M352 214C410 226 452 276 458 350"/>
+</g>
+<path d="M238 516Q300 548 366 512L386 800H226Z" fill="#efede8"/>
+<path d="M272 470V520Q304 536 336 516V466Z" fill="#efede8"/>
+<path d="M216 330C210 392 222 450 262 480 292 500 332 494 352 468 372 438 374 380 366 330Z" fill="#efede8"/>
+<path d="M342 316C368 328 376 362 368 400L352 330Z" fill="currentColor"/>
+<path d="M352 336C366 384 364 440 342 474 362 444 368 384 352 336Z" fill="currentColor" fill-opacity=".18" stroke="none"/>
+<path d="M206 302C216 256 272 240 332 250 362 256 374 282 372 312Z" fill="#8a4b22"/>
+<path d="M206 302C170 302 140 316 134 332 180 344 262 340 342 324L372 312Z" fill="#8a4b22"/>
+<circle cx="242" cy="378" r="26"/>
+<ellipse cx="318" cy="374" rx="21" ry="25"/>
+<path d="M268 374Q282 366 297 372M339 370L366 364"/>
+<circle cx="234" cy="380" r="4" fill="currentColor"/><circle cx="310" cy="378" r="4" fill="currentColor"/>
+<path d="M264 398Q252 420 266 426M262 452Q280 458 296 450"/>
+<path d="M472 546L492 566 322 722 302 702Z" fill="currentColor"/>
+<path d="M238 516L226 800M366 512L386 800" />
 </svg>
