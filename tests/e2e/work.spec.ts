@@ -5,6 +5,7 @@ const projects = [
   { slug: "is-it-a-scam", title: "Is It a Scam?" },
   { slug: "fading-emerald", title: "Fading Emerald" },
   { slug: "living-earth", title: "Living Earth" },
+  { slug: "chip-in", title: "Chip In" },
 ];
 
 for (const { slug, title } of projects) {
@@ -46,6 +47,6 @@ test("Living Earth links its public repo", async ({ page }) => {
 });
 
 test("next project link wraps around", async ({ page }) => {
-  await page.goto("/work/living-earth");
+  await page.goto("/work/chip-in");
   await expect(page.getByRole("link", { name: /next project/i })).toHaveAttribute("href", "/work/carbon-atlas");
 });
