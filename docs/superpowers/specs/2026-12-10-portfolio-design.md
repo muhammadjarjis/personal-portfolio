@@ -8,7 +8,7 @@ Status: draft v2 (after builder check), awaiting owner approval
 
 A personal portfolio site that gets recruiters from any industry to remember Muhammad Jarjis and get in touch or download the CV.
 
-Muhammad Jarjis is a Frontend Engineer with 4+ years of experience. Based in Bandung, open to remote work. The main body of work is Carbon ATLAS at Jejak.in, an enterprise ESG and carbon MRV SaaS. Built from the first commit, with ownership of about 75% of the frontend codebase. There are also three live side projects.
+Muhammad Jarjis is a Frontend Engineer with 4+ years of experience. Based in Jakarta, open to remote work. The main body of work is Carbon ATLAS at Jejak.in, an enterprise ESG and carbon MRV SaaS. Built from the first commit, with ownership of about 75% of the frontend codebase. There are also three live side projects.
 
 The owner wants a site that is "not ordinary": motion-heavy and illustrated, with a strong personal presence. At the same time, it must stay quick to scan for a recruiter.
 
@@ -74,11 +74,11 @@ Headline stats from the CV: 4+ years, 2,350+ commits on Carbon ATLAS, 15+ micros
 - `/cv.pdf`: static copy of the CV.
 
 ### 6.2 Home sections
-1. **Hero.** The owner figure (illustration in v1, photo later) is centred and anchored to the bottom. The full name scrolls as a large horizontal marquee behind/under the figure; its speed and direction follow scroll velocity. On the left: a "Based in Bandung · Open to remote" pill with a small spinning wireframe globe. On the right: the role line. In the nav: Work, About, Contact, and a CV button. All text is in the initial HTML.
+1. **Hero.** The owner figure (illustration in v1, photo later) is centred and anchored to the bottom. The full name scrolls as a large horizontal marquee behind/under the figure; its speed and direction follow scroll velocity. On the left: a "Based in Jakarta · Open to remote" pill with a small spinning wireframe globe. On the right: the role line. In the nav: Work, About, Contact, and a CV button. All text is in the initial HTML.
 2. **Profile.** One or two sentences of positioning (general, for example "I build frontends for products with complex data: enterprise dashboards, maps and apps that have to be secure"). The text reveals word by word on scroll (SplitText). Beside it, a magnetic round "About me" button.
 3. **Selected work.** Large rows with the title, skill tags and year. On hover, a floating preview card follows the cursor with eased movement and shows the project's illustration. Rows that are not hovered dim. On touch devices there is no cursor card; each row shows a small static thumbnail instead.
 4. **Experience strip.** Jejak.in role and dates, the 3 headline stats, and education.
-5. **Footer / contact.** A big call to action ("Let's build something" style wording; final copy is the builder's), a magnetic email button, links, and local time in Bandung.
+5. **Footer / contact.** A big call to action ("Let's build something" style wording; final copy is the builder's), a magnetic email button, links, and local time in Jakarta.
 
 ### 6.3 Motion system
 - **Page transition:** a solid curtain with a curved top edge rises, shows the destination page name, then exits upward, curving the other way. It is implemented as a `TransitionLink` that plays the curtain-in animation, then calls `router.push()`; the new page plays curtain-out on mount. Duration is about 1 s in total. There is no full-screen intro overlay: the hero (figure, name, role, CV button) renders immediately, so it does not delay LCP. Instead, a small greeting next to the role line cycles once through a few languages ("Halo", "Hello", …), once per session.

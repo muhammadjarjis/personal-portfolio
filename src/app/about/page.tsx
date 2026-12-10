@@ -5,7 +5,7 @@ import { SplitReveal } from "@/motion/SplitReveal";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${profile.name}, ${profile.role} in Bandung. Enterprise SaaS, security, maps and data-heavy dashboards.`,
+  description: `${profile.name}, ${profile.role} in Jakarta. Enterprise SaaS, security, maps and data-heavy dashboards.`,
 };
 
 // Draft story, reviewed by the owner in Task 14.

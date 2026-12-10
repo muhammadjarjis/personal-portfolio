@@ -18,7 +18,7 @@ const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
 });
 
-const description = `${profile.name} is a ${profile.role} with 4+ years of experience, based in Bandung and open to remote work.`;
+const description = `${profile.name} is a ${profile.role} with 4+ years of experience, based in Jakarta and open to remote work.`;
 
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),

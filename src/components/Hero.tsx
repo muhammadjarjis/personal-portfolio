@@ -25,7 +25,7 @@ export const Hero = ({ figureSrc }: HeroProps) => {
       <div className="relative z-10 flex flex-col gap-6 px-5 pt-6 sm:flex-row sm:items-start sm:justify-between sm:px-10 sm:pt-14">
         <p className="flex w-fit items-center gap-2 rounded-full border border-ink/25 px-4 py-2 text-sm">
           <Globe />
-          Based in Bandung · Open to remote
+          Based in Jakarta · Open to remote
         </p>
         <div className="flex flex-col gap-4 sm:items-end sm:text-right">
           <p className="text-lg text-muted">

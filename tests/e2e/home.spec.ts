@@ -13,7 +13,7 @@ for (const viewport of [
 
     await expect(page.getByRole("heading", { level: 1, name: "Muhammad Jarjis" })).toBeInViewport();
     await expect(hero.getByText("Frontend Engineer")).toBeInViewport();
-    await expect(hero.getByText(/Bandung/)).toBeInViewport();
+    await expect(hero.getByText(/Jakarta/)).toBeInViewport();
     await expect(hero.locator('a[href="/cv.pdf"]')).toBeInViewport();
     await expect(hero.locator('a[href^="mailto:"]')).toBeInViewport();
   });

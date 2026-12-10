@@ -5,5 +5,5 @@ const formatter = new Intl.DateTimeFormat("en-GB", {
   hourCycle: "h23",
 });
 
-/** Local time in Bandung, e.g. "08:05 WIB". */
-export const bandungTime = (date: Date): string => `${formatter.format(date)} WIB`;
+/** Local time in Jakarta, e.g. "08:05 WIB". */
+export const jakartaTime = (date: Date): string => `${formatter.format(date)} WIB`;

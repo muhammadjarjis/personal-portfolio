@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "./useReducedMotion";
 
-// Sampurasun is the Sundanese greeting, the local language of Bandung.
+// Sampurasun is the Sundanese greeting, from West Java where the owner studied.
 const WORDS = ["Halo", "Sampurasun", "Hola", "Bonjour", "Ciao", "Hello"];
 const FINAL = WORDS[WORDS.length - 1];
 const STEP_MS = 180;

@@ -1,6 +1,6 @@
 import { getContactEmail, profile } from "@/lib/site";
 import { Magnetic } from "@/motion/Magnetic";
-import { BandungClock } from "./BandungClock";
+import { JakartaClock } from "./JakartaClock";
 
 const linkClass = "rounded-full border border-bg/40 px-5 py-3 hover:border-bg";
 
@@ -31,7 +31,7 @@ export const Footer = () => {
         </a>
       </div>
       <p className="mt-20 text-sm text-curtain-muted">
-        <BandungClock />
+        <JakartaClock />
         {profile.location}
       </p>
     </footer>

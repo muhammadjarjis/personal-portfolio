@@ -23,7 +23,7 @@ export const getContactEmail = (env: Env = defaultEnv()): string | undefined =>
 export const profile = {
   name: "Muhammad Jarjis",
   role: "Frontend Engineer",
-  location: "Bandung, Indonesia",
+  location: "Jakarta, Indonesia",
   remote: true,
   linkedin: "https://linkedin.com/in/muhammadjarjis",
   github: "https://github.com/muhammadjarjis",

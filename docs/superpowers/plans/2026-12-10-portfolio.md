@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - Site language: English.
-- First screen shows name, role, "Based in Bandung · Open to remote", a CV download (`/cv.pdf`) and a contact route, all in the server HTML, never hidden behind animation.
+- First screen shows name, role, "Based in Jakarta · Open to remote", a CV download (`/cv.pdf`) and a contact route, all in the server HTML, never hidden behind animation.
 - No full-screen intro overlay. The greeting cycles once per session, next to the role line.
 - No WebGL on the home page. Home-page LCP < 2.5 s (Lighthouse mobile preset).
 - `prefers-reduced-motion: reduce`: no curtain, marquee, smooth scroll, SplitText or DrawSVG; everything is shown in its final state; links navigate normally.
@@ -50,7 +50,7 @@ src/app/work/[slug]/page.tsx     # case study, generateStaticParams
 src/app/sitemap.ts, robots.ts, opengraph-image.tsx
 src/app/globals.css              # Tailwind 4 @theme tokens
 src/lib/site.ts                  # getSiteUrl(), profile constants
-src/lib/time.ts                  # bandungTime()
+src/lib/time.ts                  # jakartaTime()
 src/content/types.ts             # ProjectMeta
 src/content/projects.ts          # getProjects(), getProject()
 src/content/work/*.mdx           # 4 case studies, each `export const meta`
@@ -92,7 +92,7 @@ git push -u origin main
 - Modify: `src/app/layout.tsx` (metadata)
 
 **Interfaces:**
-- Produces: `getSiteUrl(env?: Record<string,string|undefined>): URL`, `getContactEmail(env?): string | undefined`, and `profile` (`as const`) with `name, role, location: "Bandung, Indonesia", remote: true, linkedin: "https://linkedin.com/in/muhammadjarjis", github: "https://github.com/muhammadjarjis", cvPath: "/cv.pdf", stats: [{value:"4+",label:"years"},{value:"2,350+",label:"commits"},{value:"15+",label:"microservices"}]`.
+- Produces: `getSiteUrl(env?: Record<string,string|undefined>): URL`, `getContactEmail(env?): string | undefined`, and `profile` (`as const`) with `name, role, location: "Jakarta, Indonesia", remote: true, linkedin: "https://linkedin.com/in/muhammadjarjis", github: "https://github.com/muhammadjarjis", cvPath: "/cv.pdf", stats: [{value:"4+",label:"years"},{value:"2,350+",label:"commits"},{value:"15+",label:"microservices"}]`.
 
 - [ ] **Step 1: Failing tests.**
 ```ts
@@ -192,20 +192,20 @@ expect((await getProject("carbon-atlas"))!.meta.liveUrl).toBeUndefined()
 
 **Interfaces:**
 - Consumes: `profile`, `getContactEmail`, `TransitionLink`, `useReducedMotion`.
-- Produces: `bandungTime(date: Date): string` and `<Hero figureSrc="/illustrations/owner.svg" />`.
-  - `bandungTime` returns `"HH:mm WIB"` in Asia/Jakarta time.
+- Produces: `jakartaTime(date: Date): string` and `<Hero figureSrc="/illustrations/owner.svg" />`.
+  - `jakartaTime` returns `"HH:mm WIB"` in Asia/Jakarta time.
   - `Hero` renders the figure with `next/image` and `priority`. This is the LCP element.
 
 - [ ] **Step 1: Failing tests.**
-  - `bandungTime(new Date("2026-12-10T01:05:00Z"))` returns `"08:05 WIB"`.
+  - `jakartaTime(new Date("2026-12-10T01:05:00Z"))` returns `"08:05 WIB"`.
   - Greeting: with an empty `sessionStorage`, it cycles and sets `greeted=1`. With `greeted=1`, it renders only the final word `"Hello"` and does not animate.
-  - e2e `first screen`: at 390×844 and at 1440×900, the name, role, "Bandung", a link to `/cv.pdf` and a `mailto:` link are all within the viewport on load.
+  - e2e `first screen`: at 390×844 and at 1440×900, the name, role, "Jakarta", a link to `/cv.pdf` and a `mailto:` link are all within the viewport on load.
   - e2e `home readable without JS` (`javaScriptEnabled: false`): the hero text, all 4 project titles and the footer links are visible, and clicking "About" lands on `/about`.
   - e2e `skip link`: the first Tab focuses "Skip to content".
 - [ ] **Step 2:** Run `npm test time greeting && npm run e2e -- home`. Expected: FAIL.
 - [ ] **Step 3:** Implement.
   - Nav: logo, Work (`/#work`), About, Contact (`#contact`), and a CV button (`download`).
-  - Footer (`id="contact"`): a big CTA, a `mailto:` button built from `getContactEmail()`, LinkedIn, GitHub, CV, and `bandungTime` updated every minute.
+  - Footer (`id="contact"`): a big CTA, a `mailto:` button built from `getContactEmail()`, LinkedIn, GitHub, CV, and `jakartaTime` updated every minute.
   - Hero: as in spec §6.2.1.
   - Marquee: speed and direction follow `ScrollTrigger` velocity; static under reduced motion.
   - Until Task 13, use a temporary owner placeholder SVG at the final 3:4 aspect ratio.
