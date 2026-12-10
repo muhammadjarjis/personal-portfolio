@@ -1,17 +1,6 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { readIllustration } from "@/lib/illustrations";
 import { DrawOnEnter } from "@/motion/DrawOnEnter";
 
-const SAFE_SRC = /^\/illustrations\/[a-z0-9-]+\.svg$/;
-
-// Cached so cacheComponents can prerender pages that inline an illustration.
-const readIllustration = async (src: string) => {
-  "use cache";
-  if (!SAFE_SRC.test(src)) throw new Error(`Figure: src must be /illustrations/<name>.svg, got "${src}"`);
-  return readFile(path.join(process.cwd(), "public", src), "utf8");
-};
-
-// wide: diagrams with text keep a readable minimum width and scroll sideways on small screens.
 type FigureProps = { src: string; alt: string; caption?: string; background?: string; wide?: boolean };
 
 /** One of our line illustrations, inlined so its strokes can draw on enter. */

@@ -26,7 +26,7 @@ test.describe("without JavaScript", () => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "Muhammad Jarjis" })).toBeVisible();
     await expect(page.locator("#hero").getByText("Frontend Engineer")).toBeVisible();
-    for (const title of titles) await expect(page.getByRole("link", { name: title })).toBeVisible();
+    for (const title of titles) await expect(page.locator("#work").getByRole("link", { name: title })).toBeVisible();
 
     const footer = page.locator("footer#contact");
     await expect(footer.locator('a[href^="mailto:"]')).toBeVisible();

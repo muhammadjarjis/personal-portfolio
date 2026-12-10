@@ -16,7 +16,7 @@
 <circle cx="242" cy="378" r="26"/>
 <ellipse cx="318" cy="374" rx="21" ry="25"/>
 <path d="M268 374Q282 366 297 372M339 370L366 364"/>
-<circle cx="234" cy="380" r="4" fill="currentColor"/><circle cx="310" cy="378" r="4" fill="currentColor"/>
+<circle data-pupil cx="234" cy="380" r="4" fill="currentColor"/><circle data-pupil cx="310" cy="378" r="4" fill="currentColor"/>
 <path d="M264 398Q252 420 266 426M262 452Q280 458 296 450"/>
 <path d="M472 546L492 566 322 722 302 702Z" fill="currentColor"/>
 <path d="M238 516L226 800M366 512L386 800" />

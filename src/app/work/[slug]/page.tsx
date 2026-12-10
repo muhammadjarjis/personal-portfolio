@@ -70,7 +70,7 @@ const CaseStudy = async ({ params }: Pick<PageProps<"/work/[slug]">, "params">) 
 
       <Figure src={meta.illustration} alt={`Illustration for ${meta.title}`} background={meta.accent} />
 
-      <div className="max-w-3xl">
+      <div className="max-w-6xl">
         <Content />
       </div>
 

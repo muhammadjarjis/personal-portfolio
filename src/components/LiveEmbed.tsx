@@ -31,11 +31,11 @@ export const LiveEmbed = ({ src, title, poster }: LiveEmbedProps) => {
           />
         ) : (
           <>
-            <Image src={poster} alt={`Screenshot of ${title}`} fill sizes="(min-width: 1024px) 960px, 100vw" className="object-cover" />
+            <Image src={poster} alt={`Screenshot of ${title}`} fill sizes="(min-width: 1280px) 1152px, 100vw" className="object-cover" />
             <a
               href={src}
               onClick={load}
-              className="absolute bottom-5 left-5 rounded-full bg-bg px-6 py-3 text-ink shadow-lg"
+              className="absolute top-1/2 left-1/2 -translate-1/2 rounded-full bg-bg px-6 py-3 text-ink shadow-lg"
             >
               Try it live
             </a>
