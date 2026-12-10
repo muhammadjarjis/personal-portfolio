@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const projects = [
   { slug: "carbon-atlas", title: "Carbon ATLAS" },
-  { slug: "cek-penipuan", title: "Cek Penipuan" },
+  { slug: "is-it-a-scam", title: "Is It a Scam?" },
   { slug: "fading-emerald", title: "Fading Emerald" },
   { slug: "living-earth", title: "Living Earth" },
 ];
@@ -31,8 +31,8 @@ test("Carbon ATLAS has no live or GitHub link", async ({ page }) => {
   await expect(header.getByRole("link", { name: /github/i })).toHaveCount(0);
 });
 
-test("Cek Penipuan shows Source private", async ({ page }) => {
-  await page.goto("/work/cek-penipuan");
+test("Is It a Scam? shows Source private", async ({ page }) => {
+  await page.goto("/work/is-it-a-scam");
   await expect(page.locator("article header").getByText("Source private")).toBeVisible();
   await expect(page.locator("article header").getByRole("link", { name: /github/i })).toHaveCount(0);
 });

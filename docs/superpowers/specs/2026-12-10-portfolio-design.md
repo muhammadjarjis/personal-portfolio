@@ -40,9 +40,9 @@ Sources: CV PDF (`~/Downloads/Lamaran-ESGpedia-Frontend/CV_Muhammad_Jarjis_Front
 | Carbon ATLAS | Work (Jejak.in, 2022–now) | none (employer product) | Enterprise SaaS · RBAC · Multi-tenant · Security · i18n · Maps |
 | Fading Emerald | Side project | fading-emerald.vercel.app (repo private) | Interactive maps · MapLibre · 3D · Data viz |
 | Living Earth | Side project | living-earth-beige.vercel.app (repo public) | Three.js · R3F · GSAP · Scroll story |
-| Cek Penipuan | Side project | cek-penipuan.vercel.app (repo private) | AI integration · Security (PII redaction, SSRF guard) · OCR |
+| Is It a Scam? | Side project | cek-penipuan.vercel.app (repo private) | AI integration · Security (PII redaction, SSRF guard) · OCR |
 
-Order on the home page: Carbon ATLAS first (strongest), then Cek Penipuan (non-climate, security and AI), then Fading Emerald, then Living Earth.
+Order on the home page: Carbon ATLAS first (strongest), then Is It a Scam? (non-climate, security and AI), then Fading Emerald, then Living Earth.
 
 Headline stats from the CV: 4+ years, 2,350+ commits on Carbon ATLAS, 15+ microservices integrated.
 

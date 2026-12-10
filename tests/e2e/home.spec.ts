@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const titles = ["Carbon ATLAS", "Cek Penipuan", "Fading Emerald", "Living Earth"];
+const titles = ["Carbon ATLAS", "Is It a Scam?", "Fading Emerald", "Living Earth"];
 
 for (const viewport of [
   { width: 390, height: 844 },
@@ -64,7 +64,7 @@ test("about page lists CV skill groups and links the CV", async ({ page }) => {
 
 test("sitemap lists every case study", async ({ request }) => {
   const body = await (await request.get("/sitemap.xml")).text();
-  for (const slug of ["carbon-atlas", "cek-penipuan", "fading-emerald", "living-earth"]) expect(body).toContain(`/work/${slug}`);
+  for (const slug of ["carbon-atlas", "is-it-a-scam", "fading-emerald", "living-earth"]) expect(body).toContain(`/work/${slug}`);
   expect(body).toContain("/about");
 });
 

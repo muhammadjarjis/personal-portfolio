@@ -19,7 +19,7 @@
 - `prefers-reduced-motion: reduce`: no curtain, marquee, smooth scroll, SplitText or DrawSVG; everything is shown in its final state; links navigate normally.
 - WCAG 2.1 AA contrast, full keyboard navigation, visible focus, skip link.
 - Carbon ATLAS: no real screenshots, client names or internal data.
-- Private repos (Cek Penipuan, Fading Emerald) show "Source private", not a GitHub link.
+- Private repos (Is It a Scam?, Fading Emerald) show "Source private", not a GitHub link.
 - Do not reuse dennissnellenberg.com copy, palette, type or wording.
 - Do not add the `motion` (Framer) library, a CMS, a blog or a contact form backend.
 - Site URL comes only from `NEXT_PUBLIC_SITE_URL` (fallback `https://${VERCEL_PROJECT_PRODUCTION_URL}`, then `http://localhost:3000`).
@@ -110,7 +110,7 @@ expect(getContactEmail({ NEXT_PUBLIC_CONTACT_EMAIL: " a@b.co " })).toBe("a@b.co"
 ### Task 3: Content model and draft case studies
 
 **Files:**
-- Create: `src/content/types.ts`, `src/content/projects.ts`, `src/content/work/{carbon-atlas,cek-penipuan,fading-emerald,living-earth}.mdx`, `src/mdx-components.tsx` (stub), `tests/unit/projects.test.ts`
+- Create: `src/content/types.ts`, `src/content/projects.ts`, `src/content/work/{carbon-atlas,is-it-a-scam,fading-emerald,living-earth}.mdx`, `src/mdx-components.tsx` (stub), `tests/unit/projects.test.ts`
 - Modify: `next.config.ts` (`withMDX`, add `mdx` to `pageExtensions`)
 
 **Interfaces:**
@@ -126,7 +126,7 @@ getProject(slug: string): Promise<{ meta: ProjectMeta; Content: React.ComponentT
 
 - [ ] **Step 1: Failing tests.**
 ```ts
-expect((await getProjects()).map(p => p.slug)).toEqual(["carbon-atlas","cek-penipuan","fading-emerald","living-earth"])
+expect((await getProjects()).map(p => p.slug)).toEqual(["carbon-atlas","is-it-a-scam","fading-emerald","living-earth"])
 expect(await getProject("nope")).toBeNull()
 for (const p of await getProjects()) { if (p.sourcePrivate) expect(p.repoUrl).toBeUndefined() }
 expect((await getProject("carbon-atlas"))!.meta.liveUrl).toBeUndefined()
@@ -274,7 +274,7 @@ expect((await getProject("carbon-atlas"))!.meta.liveUrl).toBeUndefined()
     - each of the 4 slugs returns 200 and shows its title as `h1`;
     - `/work/nope` returns 404;
     - Carbon ATLAS has no "Live" or "GitHub" link;
-    - Cek Penipuan shows "Source private".
+    - Is It a Scam? shows "Source private".
 - [ ] **Step 2:** Run `npm test live-embed && npm run e2e -- work`. Expected: FAIL.
 - [ ] **Step 3:** Implement.
   - Routing: `generateStaticParams` from `getProjects`, with `dynamicParams = false`.
@@ -300,7 +300,7 @@ expect((await getProject("carbon-atlas"))!.meta.liveUrl).toBeUndefined()
 ### Task 13: Illustrations (owner gate)
 
 **Files:**
-- Create: `public/illustrations/{owner,carbon-atlas,cek-penipuan,fading-emerald,living-earth,carbon-atlas-architecture}.svg`
+- Create: `public/illustrations/{owner,carbon-atlas,is-it-a-scam,fading-emerald,living-earth,carbon-atlas-architecture}.svg`
 
 - [ ] **Step 1:** Draw all of them in one line style.
   - Single stroke weight, `stroke="currentColor"`, no fills except the accent.

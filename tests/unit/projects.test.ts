@@ -6,7 +6,7 @@ describe("projects", () => {
   it("lists all case studies in home order", async () => {
     expect((await getProjects()).map((p) => p.slug)).toEqual([
       "carbon-atlas",
-      "cek-penipuan",
+      "is-it-a-scam",
       "fading-emerald",
       "living-earth",
     ]);
