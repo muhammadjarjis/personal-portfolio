@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Instrument_Sans } from "next/font/google";
 import { getSiteUrl, profile } from "@/lib/site";
+import { Providers } from "./providers";
 import "./globals.css";
 
 // Archivo is set at 125% width (font-stretch-expanded) for display type.
@@ -39,7 +40,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${archivo.variable} ${instrumentSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }
