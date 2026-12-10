@@ -78,3 +78,13 @@ test("icon and OG image are served", async ({ page, request }) => {
   const icon = await page.locator('link[rel="icon"][type="image/svg+xml"]').getAttribute("href");
   expect((await request.get(icon!)).status()).toBe(200);
 });
+
+test("every illustration loads as an image", async ({ page }) => {
+  for (const path of ["/", "/about"]) {
+    await page.goto(path);
+    const broken = await page.locator("img").evaluateAll((images) =>
+      images.filter((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth === 0).map((img) => img.getAttribute("src")),
+    );
+    expect(broken, path).toEqual([]);
+  }
+});

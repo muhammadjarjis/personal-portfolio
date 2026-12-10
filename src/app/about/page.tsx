@@ -41,7 +41,7 @@ export default function AboutPage() {
           </a>
         </div>
         <Image
-          src="/illustrations/owner.svg"
+          src="/illustrations/owner-standing.svg"
           alt={`Illustration of ${profile.name}`}
           width={600}
           height={800}
