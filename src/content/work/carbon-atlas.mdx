@@ -41,9 +41,9 @@ One product has to serve many companies, and each company has many workspaces, r
 
 ## Key decisions
 
-**Tokens in httpOnly cookies, checked in middleware.** Scripts in the page cannot read the session, which closes the most common XSS token theft. The trade-off is more work around refresh and CORS, because the browser now owns the cookie.
+**Tokens in httpOnly cookies, checked in middleware.** Scripts in the page cannot read the session, which stops token theft through XSS. The trade-off is more work around refresh and CORS, because the browser now owns the cookie.
 
-**Permissions drive the UI, the API still decides.** Menus, routes and buttons are hidden when a role or package does not allow them, so users never meet a dead end. The backend remains the real gate; the UI only reflects it.
+**Permissions drive the UI, the API still decides.** Menus, routes and buttons are hidden when a role or package does not allow them, so users do not land on pages they cannot use. The backend remains the real gate; the UI only reflects it.
 
 **TanStack Query as the server-state layer.** With 15+ backend microservices, caching and pagination live in one place instead of in each screen. Cross-module client state stays in Zustand and Redux Toolkit, so server data and UI state do not mix.
 

@@ -10,7 +10,7 @@ export const Footer = () => {
   return (
     <footer id="contact" className="bg-curtain px-5 pt-20 pb-8 text-bg sm:px-10 sm:pt-32">
       <h2 className="max-w-4xl font-display text-5xl leading-[0.95] font-extrabold font-stretch-expanded sm:text-8xl">
-        Let&apos;s work together
+        Hiring a frontend engineer? Let&apos;s talk.
       </h2>
       <div className="mt-10 flex flex-wrap gap-3">
         {email && (

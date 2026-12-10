@@ -23,14 +23,14 @@ const description = `${profile.name} is a ${profile.role} with 4+ years of exper
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
   title: {
-    default: `${profile.name} — ${profile.role}`,
-    template: `%s — ${profile.name}`,
+    default: `${profile.name}, ${profile.role}`,
+    template: `%s | ${profile.name}`,
   },
   description,
   openGraph: {
     type: "website",
     siteName: profile.name,
-    title: `${profile.name} — ${profile.role}`,
+    title: `${profile.name}, ${profile.role}`,
     description,
     locale: "en_US",
   },
