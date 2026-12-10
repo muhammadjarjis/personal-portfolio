@@ -13,7 +13,8 @@ export const SmoothScroll = () => {
     registerPlugins();
 
     // GSAP's ticker drives Lenis so ScrollTrigger and smooth scroll share one frame loop.
-    const lenis = new Lenis({ autoRaf: false });
+    // lerp 0.15 (default 0.1): the page catches up with the wheel sooner, so scrolling feels less heavy.
+    const lenis = new Lenis({ autoRaf: false, lerp: 0.15 });
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);

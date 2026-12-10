@@ -34,13 +34,23 @@ export const Marquee = ({ children, copy, className = "" }: MarqueeProps) => {
       start: 0,
       end: "max",
       onUpdate: (self) => {
+        if (loop.paused()) return;
         direction = self.direction;
         const boost = gsap.utils.clamp(1, MAX_BOOST, 1 + Math.abs(self.getVelocity()) / 400);
         gsap.to(loop, { timeScale: direction * boost, duration: 0.2, overwrite: true, onComplete: settle });
       },
     });
 
+    // No reason to keep a huge line of type moving once the hero has scrolled away.
+    const visibility = ScrollTrigger.create({
+      trigger: node,
+      start: "top bottom",
+      end: "bottom top",
+      onToggle: (self) => (self.isActive ? loop.play() : loop.pause()),
+    });
+
     return () => {
+      visibility.kill();
       trigger.kill();
       gsap.killTweensOf(loop);
       loop.kill();
