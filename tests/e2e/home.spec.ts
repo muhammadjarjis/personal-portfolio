@@ -52,3 +52,29 @@ test("experience strip", async ({ page }) => {
     await expect(experience.getByText(text, { exact: false }).first()).toBeVisible();
   }
 });
+
+test("about page lists CV skill groups and links the CV", async ({ page }) => {
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  for (const group of ["Frontend", "State & Data", "Security", "Enterprise", "Data Viz & 3D", "AI", "Design & UX", "Testing & Tools"]) {
+    await expect(page.locator("#skills").getByRole("term").filter({ hasText: new RegExp(`^${group.replace(/[&]/g, "\\&")}$`) })).toBeVisible();
+  }
+  await expect(page.locator("main").locator('a[href="/cv.pdf"]')).toBeVisible();
+});
+
+test("sitemap lists every case study", async ({ request }) => {
+  const body = await (await request.get("/sitemap.xml")).text();
+  for (const slug of ["carbon-atlas", "cek-penipuan", "fading-emerald", "living-earth"]) expect(body).toContain(`/work/${slug}`);
+  expect(body).toContain("/about");
+});
+
+test("icon and OG image are served", async ({ page, request }) => {
+  await page.goto("/");
+  const og = await page.locator('meta[property="og:image"]').first().getAttribute("content");
+  expect(og).toBeTruthy();
+  const res = await request.get(new URL(og!).pathname);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("image/png");
+  const icon = await page.locator('link[rel="icon"][type="image/svg+xml"]').getAttribute("href");
+  expect((await request.get(icon!)).status()).toBe(200);
+});

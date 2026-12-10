@@ -19,7 +19,7 @@ for (const { slug, title } of projects) {
 // before notFound() runs (a soft 404), so assert what both cases share: not-found UI plus noindex.
 test("/work/nope shows not found and is noindex", async ({ page }) => {
   await page.goto("/work/nope");
-  await expect(page.getByText("This page could not be found.")).toBeVisible();
+  await expect(page.getByText("Page not found")).toBeVisible();
   await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached();
   await expect(page.locator("article header")).toHaveCount(0);
 });
