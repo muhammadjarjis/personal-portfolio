@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "./useReducedMotion";
 
-// Sampurasun is the Sundanese greeting, from West Java where the owner studied.
-const WORDS = ["Halo", "Sampurasun", "Hola", "Bonjour", "Ciao", "Hello"];
+const WORDS = ["Halo", "Hola", "Bonjour", "Ciao", "Hello"];
 const FINAL = WORDS[WORDS.length - 1];
 const STEP_MS = 180;
 const KEY = "greeted";
