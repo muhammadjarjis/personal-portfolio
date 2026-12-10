@@ -9,6 +9,7 @@ describe("projects", () => {
       "is-it-a-scam",
       "fading-emerald",
       "living-earth",
+      "chip-in",
     ]);
   });
 

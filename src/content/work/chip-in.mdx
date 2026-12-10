@@ -1,0 +1,55 @@
+export const meta = {
+  slug: "chip-in",
+  title: "Chip In",
+  year: "2026",
+  role: "Side project, solo",
+  summary:
+    "Split a group food bill from a receipt photo. AI reads the receipt, friends tap what they ate, and everyone sees what they owe.",
+  tags: ["AI integration", "Realtime", "Exact money math", "Privacy by design"],
+  liveUrl: "https://chip-in-dun.vercel.app",
+  repoUrl: "https://github.com/muhammadjarjis/chip-in",
+  sourcePrivate: false,
+  illustration: "/illustrations/chip-in.svg",
+  accent: "#2f5d50",
+  order: 5,
+  kind: "side",
+};
+
+## Overview
+
+Chip In splits a group bill from a receipt photo. One person pays and uploads the receipt: a GoFood, GrabFood or ShopeeFood order, or a paper receipt from a café. Friends open a link from the WhatsApp group, tap what they ate, and see their share with delivery, tax and discounts included. It is live in Indonesian as Patungan. No one needs an account.
+
+## Problem
+
+Splitting a food order by hand is slow and error-prone. Delivery fees, tax and discounts apply to the whole order, so each person's share has to be worked out from the items. Rupiah totals also have to add up exactly, to the last rupiah. Receipts carry personal data too: the customer's name and address, the driver and the cashier.
+
+## What I built
+
+- Receipt reading with an AI model through Vercel AI Gateway, returning structured items, fees and discounts. A second model runs only when the first result fails an arithmetic check.
+- A review step where the payer fixes anything the arithmetic check flags before sharing the link.
+- Item claiming that shows up on every phone at once through Supabase Realtime, with polling as a fallback.
+- A split engine in exact integer math. Fees and discounts are shared in proportion to what each person ate, and the payer absorbs the rounding remainder.
+- Payment status in two steps: a friend says they paid, and the payer confirms it after checking their bank app.
+
+## Key decisions
+
+**Never store the receipt.** The image is shrunk on the phone and sent to the model, and only items and prices are kept. The database has no column for names, addresses, drivers or card numbers.
+
+**Check the AI with arithmetic, not trust.** Quantity times unit price must equal the line total, and items plus fees must equal the amount paid. Anything that does not add up is shown in red before a bill exists.
+
+**Measure the model on real receipts.** An eval of 41 receipts (40 Indonesian shop receipts from the CORD dataset and one GoFood invoice) showed the model reading cash handed over as the total. One prompt rule took total accuracy from 83% to 98%.
+
+**Run functions next to the database.** Moving the server from Washington to Singapore, where the database is, cut a bill read from about 1.8 seconds to about 0.45 seconds.
+
+## Result
+
+<Stats>
+  <Stat value="98%" label="totals read correctly, 41 receipts" />
+  <Stat value="Rp4.9" label="AI cost per receipt" />
+</Stats>
+
+<LiveDemo href="https://chip-in-dun.vercel.app" label="Split a bill on the live app" />
+
+## Stack
+
+Next.js, TypeScript, Vercel AI SDK, AI Gateway, zod, Drizzle ORM, Supabase Postgres and Realtime, Vitest, Playwright.
