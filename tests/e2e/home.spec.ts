@@ -44,3 +44,11 @@ test("skip link", async ({ page }) => {
   await page.keyboard.press("Tab");
   await expect(page.locator(":focus")).toHaveText("Skip to content");
 });
+
+test("experience strip", async ({ page }) => {
+  await page.goto("/");
+  const experience = page.locator("#experience");
+  for (const text of ["Jejak.in", "Sep 2022", "2,350+", "Telkom University"]) {
+    await expect(experience.getByText(text, { exact: false }).first()).toBeVisible();
+  }
+});

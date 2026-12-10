@@ -33,4 +33,14 @@ export const profile = {
     { value: "2,350+", label: "commits" },
     { value: "15+", label: "microservices" },
   ],
+  experience: {
+    role: "Frontend Developer",
+    company: "Jejak.in",
+    period: "Sep 2022 – Present",
+    summary: "B2B SaaS, climate-tech (ESG and carbon MRV). Full-time, Tangerang Selatan.",
+  },
+  education: [
+    { school: "Telkom University", degree: "Bachelor's Degree, Informatics", period: "2018 – 2021" },
+    { school: "Telkom University", degree: "Associate's Degree, Information Technology", period: "2015 – 2018" },
+  ],
 } as const;
