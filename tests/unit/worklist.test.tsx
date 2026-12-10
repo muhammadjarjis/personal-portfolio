@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ProjectMeta } from "@/content/types";
 
@@ -40,11 +40,11 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const preview = () => document.querySelector("[data-cursor-preview]");
+const thumbnails = Object.fromEntries(projects.map(({ slug }) => [slug, `<svg data-name="${slug}"><path d="M0 0h1"/></svg>`]));
 
 describe("WorkList", () => {
   it("renders one link row per project, in order", () => {
-    render(<WorkList projects={projects} />);
+    render(<WorkList projects={projects} thumbnails={thumbnails} />);
     const rows = screen.getAllByRole("link");
     expect(rows.map((row) => row.getAttribute("href"))).toEqual([
       "/work/alpha",
@@ -57,34 +57,12 @@ describe("WorkList", () => {
     expect(within(rows[0]).getByText("2021")).toBeTruthy();
   });
 
-  it("coarse pointer renders thumbnails and no preview", () => {
-    finePointer = false;
-    render(<WorkList projects={projects} />);
-    for (const row of screen.getAllByRole("link")) expect(row.querySelector("img")).toBeTruthy();
-    expect(preview()).toBeNull();
-  });
-
-  it("hovering a row shows its preview; leaving the list hides it", () => {
-    render(<WorkList projects={projects} />);
-    expect(preview()!.getAttribute("data-visible")).toBe("false");
-
-    fireEvent.mouseOver(screen.getAllByRole("link")[2]);
-    expect(preview()!.getAttribute("data-slug")).toBe("gamma");
-    expect(preview()!.getAttribute("data-visible")).toBe("true");
-
-    fireEvent.mouseLeave(screen.getByRole("list"));
-    expect(preview()!.getAttribute("data-visible")).toBe("false");
-  });
-
-  it("keyboard focus on a row shows its preview", () => {
-    render(<WorkList projects={projects} />);
-    fireEvent.focus(screen.getAllByRole("link")[1]);
-    expect(preview()!.getAttribute("data-slug")).toBe("beta");
-    expect(preview()!.getAttribute("data-visible")).toBe("true");
-  });
-
-  it("keeps the preview out of the accessibility tree", () => {
-    render(<WorkList projects={projects} />);
-    expect(preview()!.getAttribute("aria-hidden")).toBe("true");
+  it("shows each project's own thumbnail, hidden from assistive tech", () => {
+    render(<WorkList projects={projects} thumbnails={thumbnails} />);
+    screen.getAllByRole("link").forEach((row, index) => {
+      const thumb = row.querySelector("[data-thumb]")!;
+      expect(thumb.getAttribute("aria-hidden")).toBe("true");
+      expect(thumb.querySelector("svg")!.getAttribute("data-name")).toBe(projects[index].slug);
+    });
   });
 });

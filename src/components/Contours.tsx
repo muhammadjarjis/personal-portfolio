@@ -17,7 +17,7 @@ const smoothLoop = (points: Point[]) => {
 };
 
 // One "hill": nested rings that share the same wobble, so they read as contour lines of one landform.
-type Hill = { cx: number; cy: number; radius: number; gap: number; rings: number; squash: number; phase: number };
+export type Hill = { cx: number; cy: number; radius: number; gap: number; rings: number; squash: number; phase: number };
 
 const ringsFor = ({ cx, cy, radius, gap, rings, squash, phase }: Hill) =>
   Array.from({ length: rings }, (_, ring) => {
@@ -30,19 +30,21 @@ const ringsFor = ({ cx, cy, radius, gap, rings, squash, phase }: Hill) =>
     return smoothLoop(points);
   });
 
-const HILLS: Hill[] = [
+const HERO_HILLS: Hill[] = [
   { cx: 1250, cy: 330, radius: 40, gap: 46, rings: 7, squash: 0.72, phase: 0.6 },
   { cx: 260, cy: 760, radius: 30, gap: 52, rings: 6, squash: 0.8, phase: 2.1 },
 ];
 
-// Built once at render time; deterministic, so server and client agree.
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2">${HILLS.flatMap(ringsFor)
-  .map((d) => `<path d="${d}"/>`)
-  .join("")}</svg>`;
+// Deterministic, so server and client agree.
+const svgFor = (hills: Hill[]) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2">${hills
+    .flatMap(ringsFor)
+    .map((d) => `<path d="${d}"/>`)
+    .join("")}</svg>`;
 
-/** Faint topographic contour lines behind the hero, drawn once on load. A nod to the map work. */
-export const Contours = () => (
+/** Faint topographic contour lines behind a section, drawn once as they enter. A nod to the map work. */
+export const Contours = ({ hills = HERO_HILLS }: { hills?: Hill[] }) => (
   <div aria-hidden="true" className="pointer-events-none absolute inset-0 text-ink/12">
-    <DrawOnEnter svg={SVG} className="size-full [&_svg]:size-full" />
+    <DrawOnEnter svg={svgFor(hills)} className="size-full [&_svg]:size-full" />
   </div>
 );

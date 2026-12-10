@@ -1,10 +1,11 @@
-import Image from "next/image";
 import type { ProjectMeta } from "@/content/types";
-import { CursorPreview } from "@/motion/CursorPreview";
+import { RedrawOnHover } from "@/motion/RedrawOnHover";
 import { TransitionLink } from "@/motion/Transition";
 
-export const WorkList = ({ projects }: { projects: ProjectMeta[] }) => (
-  <CursorPreview items={projects.map(({ slug, title, illustration, accent }) => ({ slug, title, illustration, accent }))}>
+type WorkListProps = { projects: ProjectMeta[]; thumbnails: Record<string, string> };
+
+export const WorkList = ({ projects, thumbnails }: WorkListProps) => (
+  <RedrawOnHover>
     <ul className="work-list border-b border-ink/15">
       {projects.map((project) => (
         <li key={project.slug} className="border-t border-ink/15">
@@ -13,16 +14,17 @@ export const WorkList = ({ projects }: { projects: ProjectMeta[] }) => (
             label={project.title}
             data-slug={project.slug}
             data-row
-            className="flex items-center gap-5 py-7 transition-opacity duration-300 sm:py-10"
+            className="group flex items-center gap-5 py-7 transition-opacity duration-300 sm:gap-8 sm:py-10"
           >
-            {/* Touch screens get a static thumbnail; mouse users get the cursor card instead. */}
+            {/* Decorative: the title names the link. The SVG is our own file, inlined so its strokes can redraw. */}
             <span
-              className="size-16 shrink-0 overflow-hidden rounded-xl pointer-fine:hidden"
+              data-thumb
+              aria-hidden="true"
+              className="aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-xl p-2 transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-3 group-focus-visible:scale-110 motion-reduce:transition-none sm:w-36 sm:p-3 [&_svg]:size-full"
               style={{ backgroundColor: project.accent }}
-            >
-              <Image src={project.illustration} alt="" width={64} height={64} className="size-full p-2" />
-            </span>
-            <span className="flex min-w-0 flex-1 flex-col gap-2">
+              dangerouslySetInnerHTML={{ __html: thumbnails[project.slug] ?? "" }}
+            />
+            <span className="flex min-w-0 flex-1 flex-col gap-2 transition-transform duration-500 ease-out group-hover:translate-x-3 motion-reduce:transition-none">
               <span className="flex items-baseline justify-between gap-4">
                 <span className="font-display text-3xl font-extrabold font-stretch-expanded sm:text-6xl">
                   {project.title}
@@ -35,5 +37,5 @@ export const WorkList = ({ projects }: { projects: ProjectMeta[] }) => (
         </li>
       ))}
     </ul>
-  </CursorPreview>
+  </RedrawOnHover>
 );

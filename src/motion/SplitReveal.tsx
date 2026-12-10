@@ -4,10 +4,10 @@ import { type ElementType, type ReactNode, useEffect, useRef } from "react";
 import { gsap, registerPlugins, SplitText } from "./gsap";
 import { useReducedMotion } from "./useReducedMotion";
 
-type SplitRevealProps = { as?: ElementType; children: ReactNode; className?: string };
+type SplitRevealProps = { as?: ElementType; id?: string; children: ReactNode; className?: string };
 
 /** Text lights up word by word as it scrolls through view. Plain text without JS or with reduced motion. */
-export const SplitReveal = ({ as: Tag = "p", children, className }: SplitRevealProps) => {
+export const SplitReveal = ({ as: Tag = "p", id, children, className }: SplitRevealProps) => {
   const node = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
 
@@ -41,7 +41,7 @@ export const SplitReveal = ({ as: Tag = "p", children, className }: SplitRevealP
   }, [reduced]);
 
   return (
-    <Tag ref={node} className={className}>
+    <Tag ref={node} id={id} className={className}>
       {children}
     </Tag>
   );
