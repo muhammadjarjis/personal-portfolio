@@ -1,0 +1,36 @@
+type Env = Record<string, string | undefined>;
+
+// Explicit reads so Next.js can inline NEXT_PUBLIC_* in client bundles too.
+const defaultEnv = (): Env => ({
+  NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+  NEXT_PUBLIC_CONTACT_EMAIL: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
+  VERCEL_PROJECT_PRODUCTION_URL: process.env.VERCEL_PROJECT_PRODUCTION_URL,
+});
+
+const clean = (value: string | undefined) => value?.trim() || undefined;
+
+export const getSiteUrl = (env: Env = defaultEnv()): URL => {
+  const explicit = clean(env.NEXT_PUBLIC_SITE_URL);
+  if (explicit) return new URL(explicit);
+  const vercel = clean(env.VERCEL_PROJECT_PRODUCTION_URL);
+  if (vercel) return new URL(`https://${vercel}`);
+  return new URL("http://localhost:3000");
+};
+
+export const getContactEmail = (env: Env = defaultEnv()): string | undefined =>
+  clean(env.NEXT_PUBLIC_CONTACT_EMAIL);
+
+export const profile = {
+  name: "Muhammad Jarjis",
+  role: "Frontend Engineer",
+  location: "Bandung, Indonesia",
+  remote: true,
+  linkedin: "https://linkedin.com/in/muhammadjarjis",
+  github: "https://github.com/muhammadjarjis",
+  cvPath: "/cv.pdf",
+  stats: [
+    { value: "4+", label: "years" },
+    { value: "2,350+", label: "commits" },
+    { value: "15+", label: "microservices" },
+  ],
+} as const;
