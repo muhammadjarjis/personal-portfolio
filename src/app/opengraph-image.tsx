@@ -21,7 +21,7 @@ export default function OpengraphImage() {
           color: "#1b1a1f",
         }}
       >
-        <div style={{ fontSize: 28, color: "#5e5a55" }}>Based in Jakarta · Open to remote</div>
+        <div style={{ fontSize: 28, color: "#5e5a55" }}>Based in Jakarta</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 112, fontWeight: 800, letterSpacing: -4, lineHeight: 1 }}>{profile.name}</div>
           <div style={{ fontSize: 48, marginTop: 24, color: "#8a4b22" }}>{profile.role}</div>
