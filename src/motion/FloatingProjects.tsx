@@ -9,7 +9,7 @@ import { useReducedMotion } from "./useReducedMotion";
 
 export type FloatingProject = { slug: string; title: string; illustration: string; accent: string };
 
-// Placed in the empty band between the top row and the name: two cards on each side of the figure, one above its head.
+// Placed in the empty band between the top row and the name: two cards on each side of the figure, one above its head, one top left.
 // depth sets how strongly a card follows the pointer and how fast it drifts on scroll.
 const SLOTS = [
   { left: "7%", top: "28%", rotate: -7, depth: 0.6 },
@@ -17,6 +17,7 @@ const SLOTS = [
   { left: "65%", top: "45%", rotate: -4, depth: 0.8 },
   { left: "82%", top: "33%", rotate: 6, depth: 0.5 },
   { left: "42%", top: "19%", rotate: 3, depth: 0.7 },
+  { left: "24%", top: "15%", rotate: -5, depth: 0.9 },
 ] as const;
 
 /** The projects as small tilted cards around the hero figure. Links to each case study. */

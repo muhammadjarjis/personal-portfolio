@@ -93,6 +93,7 @@ test("hero shows a card for every case study", async ({ page, viewport }) => {
   test.skip((viewport?.width ?? 0) < 768, "hero cards are hidden below md");
   await page.goto("/");
   const cards = page.getByRole("list", { name: "Projects" }).getByRole("link");
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(6);
   await expect(cards.filter({ hasText: "Chip In" })).toHaveAttribute("href", "/work/chip-in");
+  await expect(cards.filter({ hasText: "Riuh" })).toHaveAttribute("href", "/work/riuh");
 });
