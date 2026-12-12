@@ -64,7 +64,7 @@ test("about page lists CV skill groups and links the CV", async ({ page }) => {
 
 test("sitemap lists every case study", async ({ request }) => {
   const body = await (await request.get("/sitemap.xml")).text();
-  for (const slug of ["carbon-atlas", "is-it-a-scam", "fading-emerald", "living-earth", "chip-in"]) expect(body).toContain(`/work/${slug}`);
+  for (const slug of ["carbon-atlas", "is-it-a-scam", "fading-emerald", "living-earth", "chip-in", "riuh"]) expect(body).toContain(`/work/${slug}`);
   expect(body).toContain("/about");
 });
 

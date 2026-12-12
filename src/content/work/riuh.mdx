@@ -1,0 +1,53 @@
+export const meta = {
+  slug: "riuh",
+  title: "Riuh",
+  year: "2026",
+  role: "Side project, solo",
+  summary:
+    "A live multiplayer quiz: the host runs a big screen, players join by code on their phones, and the server owns the clock and the scores.",
+  tags: ["WebSocket", "Realtime", "Node.js", "Postgres", "AI integration"],
+  liveUrl: "https://riuh-quiz.vercel.app",
+  repoUrl: "https://github.com/muhammadjarjis/riuh",
+  sourcePrivate: false,
+  illustration: "/illustrations/riuh.svg",
+  accent: "#9a3412",
+  order: 6,
+  kind: "side",
+};
+
+## Overview
+
+Riuh is a live quiz for a room full of people. The host puts the game on a big screen, players join by code or QR on their phones, and everyone answers against the same clock. A guest demo with bot players works without an account.
+
+## Problem
+
+A live quiz is only fair if every phone sees the same question at the same moment and nobody can cheat by reading answers from the network. Phones drop off Wi-Fi mid-question, so a player has to be able to come back without losing their score.
+
+## What I built
+
+- A Node game server (Hono and `ws`) that owns each room: the state machine, the clock and the scoring.
+- A Next.js app with a host screen and a phone screen, joined by code or QR.
+- Four question types: multiple choice, a number guess, a pin on a map and putting items in order.
+- Host accounts with GitHub sign-in, saved quizzes and results pages, stored in Postgres with Drizzle.
+- AI quiz generation from a topic or a web page, through the Vercel AI Gateway. The draft opens in the editor and the host reviews it before saving.
+- Playwright tests that play whole games, including a player who reconnects mid-question, and a smoke test against the live site.
+
+## Key decisions
+
+**The server owns the truth.** Phones get a question without its answer and send back only their pick. The server checks the time and the answer, so a player cannot score by editing the page or reading the network.
+
+**One long-running server, not serverless.** A room lives in one process's memory, which keeps the clock and the scores simple. The trade-off is that one server is the ceiling; the README describes what would change to grow past it.
+
+**Treat AI output and web pages as untrusted.** Page fetching blocks private and internal addresses, page text is fenced off from instructions, and every generated question passes the same validation as a hand-written one.
+
+**Free hosting, on purpose.** The game server sleeps when idle, so the app shows a "Waking the server…" screen while it starts. Daily limits keep AI use inside the free credit.
+
+## Result
+
+Live on free tiers: Vercel for the web app, Render for the game server and Neon for Postgres.
+
+<LiveDemo href="https://riuh-quiz.vercel.app" label="Try the guest demo" />
+
+## Stack
+
+Next.js, TypeScript, Node.js, Hono, WebSocket (`ws`), Postgres, Drizzle, Better Auth, MapLibre, Vercel AI SDK, AI Gateway, zod, Playwright.

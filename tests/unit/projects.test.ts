@@ -10,6 +10,7 @@ describe("projects", () => {
       "fading-emerald",
       "living-earth",
       "chip-in",
+      "riuh",
     ]);
   });
 
